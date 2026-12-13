@@ -1,0 +1,259 @@
+Chapter 10
+Error Detection
+and Correction
+
+10.1
+
+Copyright © The McGraw-Hill Companies, Inc. Permission required for reproduction or display.
+
+Note
+
+Data can be corrupted
+during transmission.
+Some applications require that
+errors be detected and corrected.
+
+10.2
+
+10-1 INTRODUCTION
+Let us first discuss some issues related, directly or
+indirectly, to error detection and correction.
+Topics discussed in this section:
+Types of Errors
+Redundancy
+Detection Versus Correction
+Forward Error Correction Versus Retransmission
+Coding
+Modular Arithmetic
+
+10.3
+
+Note
+
+In a single-bit error, only 1 bit in the data
+unit has changed.
+
+10.4
+
+Figure 10.1 Single-bit error
+
+10.5
+
+Note
+
+A burst error means that 2 or more bits
+in the data unit have changed.
+
+10.6
+
+Figure 10.2 Burst error of length 8
+
+10.7
+
+Note
+
+To detect or correct errors, we need to
+send extra (redundant) bits with data.
+
+10.8
+
+Figure 10.3 The structure of encoder and decoder
+
+10.9
+
+Note
+
+In modulo-N arithmetic, we use only the
+integers in the range 0 to N −1, inclusive.
+
+10.10
+
+Figure 10.4 XORing of two single bits or two words
+
+10.11
+
+10-4 CYCLIC CODES
+Cyclic codes are special linear block codes with one
+extra property. In a cyclic code, if a codeword is
+cyclically shifted (rotated), the result is another
+codeword.
+Topics discussed in this section:
+Cyclic Redundancy Check
+Hardware Implementation
+Polynomials
+Cyclic Code Analysis
+Advantages of Cyclic Codes
+Other Cyclic Codes
+10.12
+
+Table 10.6 A CRC code with C(7, 4)
+
+10.13
+
+Figure 10.14 CRC encoder and decoder
+
+10.14
+
+Figure 10.15 Division in CRC encoder
+
+10.15
+
+Figure 10.16 Division in the CRC decoder for two cases
+
+10.16
+
+Figure 10.20 General design of encoder and decoder of a CRC code
+
+10.17
+
+Note
+
+The divisor in a cyclic code is normally
+called the generator polynomial
+or simply the generator.
+
+10.18
+
+Figure 10.21 A polynomial to represent a binary word
+
+10.19
+
+Table 10.7 Standard polynomials
+
+10.20
+
+10-5 CHECKSUM
+The last error detection method we discuss here is
+called the checksum. The checksum is used in the
+Internet by several protocols although not at the data
+link layer. However, we briefly discuss it here to
+complete our discussion on error checking
+Topics discussed in this section:
+Idea
+One’s Complement
+Internet Checksum
+10.21
+
+Checksum [Error detection Technique]
+In checksum error detection scheme, the data is
+divided into ‘K’ Segment each of ‘m’ bits.
+ In the sender’s end the segment are added using 1’s
+complement arithmetic to get the sum. Sum is the
+complemented to get the checksum.
+ Now, checksum segment is sent along with data
+segment.
+ At receiver’s end all received segments are added
+using 1’s complement arithmetic to get the sum. The
+Sum complemented.
+ If the result =>0
+=> data Accepted otherwise
+Rejected
+
+
+10.22
+
+Example 10.18
+Suppose our data is a list of five 4-bit numbers that we
+want to send to a destination. In addition to sending these
+numbers, we send the sum of the numbers. For example,
+if the set of numbers is (7, 11, 12, 0, 6), we send (7, 11, 12,
+0, 6, 36), where 36 is the sum of the original numbers.
+The receiver adds the five numbers and compares the
+result with the sum. If the two are the same, the receiver
+assumes no error, accepts the five numbers, and discards
+the sum. Otherwise, there is an error somewhere and the
+data are not accepted.
+
+10.23
+
+Example 10.19
+We can make the job of the receiver easier if we send the
+negative (complement) of the sum, called the checksum.
+In this case, we send (7, 11, 12, 0, 6, −36). The receiver
+can add all the numbers received (including the
+checksum). If the result is 0, it assumes no error;
+otherwise, there is an error.
+
+10.24
+
+Example 10.20
+How can we represent the number 21 in one’s
+complement arithmetic using only four bits?
+
+Solution
+The number 21 in binary is 10101 (it needs five bits). We
+can wrap the leftmost bit and add it to the four rightmost
+bits. We have (0101 + 1) = 0110 or 6.
+
+10.25
+
+Example 10.21
+How can we represent the number −6 in one’s
+complement arithmetic using only four bits?
+Solution
+In one’s complement arithmetic, the negative or
+complement of a number is found by inverting all bits.
+Positive 6 is 0110; negative 6 is 1001. If we consider only
+unsigned numbers, this is 9. In other words, the
+complement of 6 is 9.
+
+10.26
+
+Figure 10.24 Example 10.22
+
+1
+1
+
+10.27
+
+0
+
+1
+
+Note
+
+Sender site:
+1. The message is divided into 16-bit words.
+2. The value of the checksum word is set to 0.
+3. All words including the checksum are
+added using one’s complement addition.
+4. The sum is complemented and becomes the
+checksum.
+5. The checksum is sent with the data.
+
+10.28
+
+Note
+
+Receiver site:
+1. The message (including checksum) is
+divided into 16-bit words.
+2. All words are added using one’s
+complement addition.
+3. The sum is complemented and becomes the
+new checksum.
+4. If the value of checksum is 0, the message
+is accepted; otherwise, it is rejected.
+10.29
+
+Internet Checksum Example
+
+
+Note
+
+
+
+
+When adding numbers, a carryout from the
+most significant bit needs to be added to
+the result
+
+Example: add two 16-bit integers
+1 1 1 1 0 0 1 1 0 0 1 1 0 0 1 1 0
+1 1 1 0 1 0 1 0 1 0 1 0 1 0 1 0 1
+
+wraparound 1 1 0 1 1 1 0 1 1 1 0 1 1 1 0 1 1
+sum 1 1 0 1 1 1 0 1 1 1 0 1 1 1 1 0 0
+checksum 1 0 1 0 0 0 1 0 0 0 1 0 0 0 0 1 1
+
+

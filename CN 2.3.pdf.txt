@@ -1,0 +1,983 @@
+Data Link Control
+DLC Service
+DLL Protocols
+Point to point protocol
+Framing
+Transaction phases
+Media Access control(MAC)
+Random Access
+Controlled Access
+Channelization
+
+
+
+The data link control (DLC) deals with
+-> procedures for communication between two adjacent nodes i.e.
+node-to-node communication.
+
+Data link control functions include :
+1) Framing and
+2) Flow control and
+3) Error control.
+
+
+
+A frame is a group of bits.
+
+
+
+Framing means organizing the bits into a frame that are carried by the
+physical layer.
+
+
+
+The data-link-layer needs to form frames, so that each frame is
+distinguishable from another.
+
+
+
+Framing separates a message from other messages by adding senderaddress & destination-address.
+
+
+
+The destination-address defines where the packet is to go.
+
+
+
+The sender-address helps the recipient acknowledge the receipt.
+
+Question: Why the whole message is not packed in one frame?
+Answer: Large frame makes flow and error-control very inefficient.
+
+
+Even a single-bit error requires the re-transmission of the whole
+message.
+
+
+
+When a message is divided into smaller frames, a single-bit error
+affects only that small frame.
+
+1) Header carries the source and destination-addresses and other control
+information.
+2) Trailer carries error-detection or error-correction redundant bits.
+
+
+
+Two types of frames:
+1) Fixed Size Framing
+2) Variable Size Framing
+
+1) Fixed Size Framing :
+
+
+There is no need for defining boundaries of frames.
+
+
+
+The size itself can be used as a delimiter.
+
+
+
+Example: ATM WAN uses frames of fixed size called cells.
+
+2) Variable Size Framing
+
+
+We need to define the end of the frame and the beginning of the next
+frame.
+
+
+
+Two approaches are used:
+1) Character-oriented approach
+2) Bit-oriented approach.
+
+Character Oriented Framing
+
+
+Data to be carried are 8-bit characters from a coding system such as
+ASCII.
+
+
+
+The header and the trailer are also multiples of 8 bits.
+
+
+
+To separate one frame from the next frame, an 8- bit (I-byte) flag is
+added at the beginning and the end of a frame.
+
+
+
+The flag is composed of protocol-dependent special characters.
+
+
+
+The flag signals the start or end of a frame.
+
+Problem:
+ Character-oriented framing is suitable when only text is exchanged by the
+data-link-layers.
+ However, if we send other type of information (say audio/video), then
+any pattern used for the flag can also be part of the information.
+ If the flag-pattern appears in the data-section, the receiver might think that
+it has reached the end of the frame.
+Solution: (Byte stuffing or character stuffing)
+ In byte stuffing, a special byte is added to the data-section of the frame,
+when there is a character with the same pattern as the flag.
+ The data-section is stuffed with an extra byte.
+ This byte is called the escape character (ESC), which has a predefined bit
+pattern.
+ When a receiver encounters the ESC character, the receiver
+→ removes ESC character from the data-section and
+→ treats the next character as data, not a delimiting flag.
+
+Problem:
+What happens if the text contains one or more escape characters followed by a flag?
+ The receiver removes the escape character, but keeps the flag, which is incorrectly
+interpreted as the end of the frame.
+Solution:
+ Escape characters part of the text must also be marked by another escape character (Fig
+11.2).
+ In short, byte stuffing is the process of adding one extra byte whenever there is a flag or
+escape character in the text.
+
+
+Byte stuffing and unstuffing
+
+Bit Oriented Framing
+
+
+The data-section of a frame is a sequence of bits to be interpreted by
+the upper layer as text, audio, video, and so on.
+
+
+
+However, in addition to headers and trailers, we need a delimiter to
+separate one frame from the other.
+
+
+
+Most protocols use a special 8-bit pattern flag 01111110 as the delimiter
+to define the beginning and the end of the frame (Figure 11.3).
+
+Problem:
+
+
+If the flag-pattern appears in the data-section, the receiver might think that it
+has reached the end of the frame.
+
+Solution: A bit-stuffing is used.
+
+
+In bit stuffing, if a 0 and five consecutive 1 bits are encountered, an extra 0
+is added.
+
+
+
+This extra stuffed bit is eventually removed from the data by the receiver.
+(Figure 11.4).
+
+
+
+This guarantees that the flag field sequence does not inadvertently appear in
+the frame.
+
+
+
+In short, bit stuffing is the process of adding one extra 0 whenever five
+consecutive 1s follow a 0 in the data, so that the receiver does not
+mistake the pattern 0111110 for a flag.
+
+
+
+FLOW CONTROL
+
+
+
+Flow control coordinates the amount of data that can be sent before
+receiving an acknowledgment and is one of the most important duties
+of the data link layer.
+
+
+
+In most protocols, flow control is a set of procedures that tells the sender
+how much data it can transmit before it must wait for an
+acknowledgment from the receiver.
+
+
+
+The flow of data must not be allowed to overwhelm the receiver.
+
+
+
+Any receiving device has a limited speed at which it can process
+incoming data and a limited amount of memory in which to store
+incoming data.
+
+
+
+The receiving device must be able to inform the sending device before
+those limits are reached and to request that the transmitting device
+send fewer frames or stop temporarily.
+
+ERROR CONTROL
+
+
+Error control is both error detection and error correction.
+
+
+
+It allows the receiver to inform the sender of any frames lost or
+damaged in transmission and coordinates the retransmission of those
+frames by the sender.
+
+
+
+In the data link layer, the term error control refers primarily to methods of
+error detection and retransmission.
+
+
+
+Error control in the data link layer is often implemented simply:
+
+
+
+Any time an error is detected in an exchange, specified frames are
+retransmitted. This process is called automatic repeat request (ARQ).
+
+
+
+Traditionally 2 protocols have been defined for the data-link layer to
+deal with flow and error control:
+1) Simple Protocol and
+2) Stop-and-Wait Protocol.
+
+
+
+Simplest Protocol
+
+•Assumptions:
+
+
+The protocol has no flow-control or error-control.
+
+
+
+The protocol is a unidirectional protocol (in which frames are traveling
+in only one direction).
+
+
+
+The receiver can immediately handle any frame it receives.
+
+Design
+1) At Sender
+ The data-link-layer
+-> gets a packet from its network layer, makes a frame out of it, and sends the
+frame.
+2) At Receiver
+ The data-link-layer
+-> receives a frame from the link, extracts the packet from the frame, and
+delivers the packet to its network layer.
+
+
+The data-link layers of the sender and receiver provide transmission services for
+their network layers..
+
+FSM (Finite State Machine) of Simple Protocol
+
+
+The sender site should not send a frame until its network layer has a message
+to send.
+
+
+
+The receiver site cannot deliver a message to its network layer until a frame
+arrives.
+
+•Here is how it works (Figure 11.8):
+At Sending Machine
+The sending machine remains in the ready state until a request comes from the process
+in the network layer.
+When this event occurs, the sending machine encapsulates the message in a frame and
+sends it to the receiving machine.
+At Receiving Machine
+ The receiving machine remains in the ready state until a frame arrives from the
+sending machine.
+
+When this event occurs, the receiving machine decapsulates the message out of the
+frame and delivers it to the process at the network layer.
+
+
+
+This uses both flow and error control.
+
+
+
+Normally, the receiver has limited storage-space.
+
+
+
+If the receiver is receiving data from many sources, the receiver may
+→ be overloaded with frames &
+→ discard the frames.
+
+
+
+To prevent the receiver from being overloaded with frames, we need to tell the
+sender to slow down.
+
+Design
+1)At Sender
+
+
+The sender
+→ sends one frame & starts a timer
+→ keeps a copy of the sent-frame and
+→ waits for ACK-frame from the receiver (okay to go ahead).
+
+Then
+
+1) If an ACK-frame arrives before the timer expires, the timer is stopped
+and the sender sends the next frame.
+Also, the sender discards the copy of the previous frame.
+2) If the timer expires before ACK-frame arrives, the sender resends the
+previous frame and restarts the timer
+
+2)At Receiver
+
+
+To detect corrupted frames, a CRC is added to each data frame.
+
+
+
+When a frame arrives at the receiver-site, the frame is checked.
+
+
+
+If frame’s CRC is incorrect, the frame is corrupted and discarded.
+
+
+
+The silence of the receiver is a signal for the sender that a frame was
+either corrupted or lost.
+
+FSM
+
+Here is how it works (Figure 11.11):
+ Sender States
+◦ Sender is initially in the ready state, but it can move between the ready and blocking
+state.
+i)Ready State:
+ When the sender is in this state, it is only waiting for a packet from the network layer.
+
+
+
+
+
+If a packet comes from the network layer, the sender creates a frame, saves a copy of the
+frame, starts the only timer and sends the frame.
+The sender then moves to the blocking state.
+
+ii)Blocking State:
+
+
+When the sender is in this state, three events can occur:
+a)If a time-out occurs, the sender resends the saved copy of the frame and restarts
+the timer.
+b)If a corrupted ACK arrives, it is discarded.
+c)If an error-free ACK arrives, the sender stops the timer and discards the saved
+copy of the frame. It then moves to the ready state
+
+2)Receiver
+The receiver is always in the ready state.
+Two events may occur:
+a) If an error-free frame arrives, the message in the frame is
+delivered to the network layer and an ACK is sent.
+b) If a corrupted frame arrives, the frame is discarded.
+
+
+
+PPP is one of the most common protocols for point-to-point
+access.
+
+
+
+Today, millions of Internet users who connect their home
+
+computers to the server of an ISP use PPP.
+
+Services
+
+
+Services Provided by PPP
+
+1.Defines the format of the frame to be exchanged between devices.
+2.Defines link establishment process.
+3. PPP is designed to accept payloads from several network layers (not only IP).
+4.Authentication is also provided in the protocol, but it is optional.
+Services Not Provided by PP
+1.Flow control
+2.Very simple Mechanism for error control
+3.No addressing mechanism to handle frame in multipoint configuration
+
+
+Framing
+
+
+PPP uses a character-oriented (or byte-oriented) frame (Figure 11.20).
+
+
+
+Various fields of PPP frame are:
+
+1)Flag
+This field has a synchronization pattern 01111110.
+ This field identifies both the beginning and the end of a frame.
+
+
+2)Address
+
+
+This field is set to the constant value 11111111 (broadcast address).
+
+3)Control
+
+
+This field is set to the constant value 00000011 (imitating unnumbered frames in
+HDLC).
+
+
+
+PPP does not provide any flow control.
+
+
+
+Error control is also limited to error detection.
+
+4)Protocol
+
+
+This field defines what is being carried in the payload field.
+
+
+
+Payload field carries either
+i) user data or ii) other control information.
+
+
+
+By default, size of this field = 2 bytes.
+
+5)Payload field
+
+
+This field carries either
+i) user data or ii) other control information.
+
+
+
+By default, maximum size of this field = 1500 bytes.
+
+
+
+This field is byte-stuffed if the flag-byte pattern appears in this field.
+
+
+
+Padding is needed if the payload-size is less than the maximum size.
+
+6) FCS
+
+
+This field is the PPP error-detection field.
+
+
+
+This field can contain either a 2- or 4-byte standard CRC.
+
+Byte Stuffing
+
+
+Since PPP is a byte-oriented protocol, the flag in PPP is a byte that needs
+to be escaped whenever it appears in the data section of the frame.
+
+
+
+The escape byte is 01111101, which means that every time the flag like
+pattern appears in the data, this extra byte is stuffed to tell the receiver
+that the next byte is not a flag.
+
+
+
+Obviously, the escape byte itself should be stuffed with another escape
+byte.
+
+
+
+A PPP connection goes through phases which can be shown in a
+transition phase diagram (see Figure 11.21).
+
+
+
+The transition diagram, which is an FSM, starts with the dead state.
+
+1) Dead State
+
+
+In dead state, there is no active carrier and the line is quiet.
+
+2)Establish State
+
+
+When 1 of the 2 nodes starts communication, the connection goes into the establish state.
+
+
+
+In establish state, options are negotiated between the two parties.
+
+3)Authenticate State
+
+
+If the 2 parties agree that they need authentication, Then the system needs to do
+authentication;
+
+
+
+Otherwise, the parties can simply start communication.
+
+4)Open State
+
+
+Data transfer takes place in the open state.
+
+5)Terminate State
+
+
+When 1 of the endpoints wants to terminate connection, the system goes to terminate.
+
+Multiple-access protocols
+
+
+
+Four random-access protocols (or Contention methods):
+1) ALOHA
+2) CSMA (Carrier Sense Multiple Access)
+3) CSMA/CD (Carrier Sense Multiple Access with Collision-detection)
+4) CSMA/CA (Carrier Sense Multiple Access with Collision Avoidance)
+
+
+
+Pure ALOHA.
+
+
+
+Figure 12.2 shows an example of frame collisions in pure ALOHA.
+
+Here is how it works (Figure 12.2):
+1) The sender sends a frame & starts the timer.
+
+2) The receiver receives the frame and responds with an acknowledgment.
+3) If the acknowledgment does not arrive after a time-out period, the sender resends the
+frame.
+The sender assumes that the frame (or the acknowledgment) has been destroyed.
+
+4) Since the medium is shared between the stations, there is possibility of
+collisions.
+5) If two stations try to resend the frames after the time-out, the frames will
+collide again.
+6) Two methods to deal with collision:
+1)Randomness
+
+When the time-out period passes, each station waits a random amount of time
+before resending the frame.
+
+This time is called back-off time TB.
+
+The randomness will help avoid more collisions.
+2) Limit Maximum Retransmission
+
+This method prevents congestion by reducing the number of retransmitted
+frames.
+
+After a maximum number of retransmission-attempts Kmax, a station must
+give up and try later
+
+CSMA
+
+
+CSMA was developed to minimize the chance of collision and, therefore,
+increase the performance.
+
+
+
+CSMA is based on the principle “sense before
+
+transmit” or “listen
+
+before talk.”
+
+• Here is how it works:
+
+
+1) Each station checks the state of the medium: idle or busy.
+
+
+
+2) i) If the medium is idle, the station sends the data.
+ii) If the medium is busy, the station defers sending.
+
+
+
+CSMA can reduce the possibility of collision, but it cannot eliminate it.
+
+• For example: In Figure 12.7,
+At time t1, station B senses & finds the medium idle, so sends a frame.
+At time t2, station C senses & finds the medium idle, so sends a frame.
+
+The 2 signals from both stations B & C collide and both frames are destroyed.
+
+
+
+The possibility of collision still exists.
+
+
+
+For example:
+
+
+
+When a station sends a frame, it still takes time
+→ for the first bit to reach every station and
+→ for every station to sense it.
+
+CSMA/CD
+ Disadvantage of CSMA: CSMA does not specify the
+procedure after a collision has occurred.
+ Solution: CSMA/CD enhances the CSMA to handle
+the collision.
+
+Here is how it works (Figure 12.12):
+1) A station
+→ sends the frame &
+→ then monitors the medium to see if the transmission was successful or
+not.
+2) If the transmission was unsuccessful (i.e. there is a collision), the frame is
+sent again.
+
+
+
+CSMA/CA
+ Here is how it works
+1) A station needs to be able to receive while transmitting to detect a
+collision.
+i) When there is no collision, the station receives one signal: its own
+signal.
+ii) When there is a collision, the station receives 2 signals:
+a) Its own signal and
+b) Signal transmitted by a second station.
+2) To distinguish b/w these 2 cases, the received signals in these 2 cases
+must be different.
+
+ CONTROLLED ACCESS PROTOCOLS
+
+
+Here, the stations consult one another to find which station has the right to send.
+
+
+
+A station cannot send unless it has been authorized by other stations.
+
+
+
+Three popular controlled-access methods are:
+1) Reservation
+2) Polling
+3) Token Passing
+
+1.Reservation
+
+
+Before sending data, each station needs to make a reservation of the
+medium.
+
+
+
+Time is divided into intervals.
+
+
+
+In each interval, a reservation-frame precedes the data-frames.
+
+
+
+If no. of stations = N, then there are N reservation mini-slots in the
+reservation-frame.
+
+
+
+Each mini-slot belongs to a station.
+
+
+
+When a station wants to send a data-frame, it makes a reservation in
+its own mini slot.
+
+
+
+The stations that have made reservations can send their data-frames.
+
+• For example (Figure 12.18):
+5 stations have a 5-minislot reservation-frame.
+In the first interval, only stations 1, 3, and 4 have made reservations.
+In the second interval, only station-1 has made a reservation.
+
+2.Polling
+
+
+In a network, One device is designated as a primary station and Other
+devices are designated as secondary stations.
+
+
+
+Functions of primary-device:
+1) The primary-device controls the link.
+2) The primary-device is always the initiator of a session.
+3) The primary-device is determines which device is allowed to use the
+channel at a given time.
+4) All data exchanges must be made through the primary-device.
+• The secondary devices follow instructions of primary-device.
+• Disadvantage: If the primary station fails, the system goes down
+
+
+
+Poll and select functions are used to prevent collisions.
+
+1) Select
+If the primary wants to send data, it tells the secondary to get ready to receive;
+this is called select function.
+The primary
+→ alerts the secondary about upcoming transmission by sending select frame
+(SEL)
+→ then waits for an acknowledgment (ACK) from secondary
+→ then sends the data frame and
+→ finally waits for an acknowledgment (ACK) from the secondary
+
+2) Poll
+
+
+If the primary wants to receive data, it asks the secondaries if they have
+anything to send; this is called poll function.
+
+
+
+When the first secondary is approached, it responds either
+→ with a NAK frame if it has no data to send or
+→ with data-frame if it has data to send.
+
+
+
+i) If the response is negative (NAK frame), then the primary polls the next
+secondary in the same manner.
+
+
+
+ii) When the response is positive (a data-frame), the primary
+
+→ reads the frame and
+→ returns an acknowledgment (ACK frame).
+
+3.Token Passing
+
+
+In a network, the stations are organized in a ring fashion i.e. for each
+station; there is a predecessor and a successor.
+
+
+
+1) The predecessor is the station which is logically before the station in
+the ring.
+
+
+
+2) The successor is the station which is after the station in the ring.
+
+
+
+The current station is the one that is accessing the channel now.
+
+
+
+A token is a special packet that circulates through the ring.
+
+Here is how it works:
+
+
+A station can send the data only if it has the token.
+
+
+
+When a station wants to send the data, it waits until it receives the
+token from its predecessor.
+
+
+
+Then, the station holds the token and sends its data.
+
+
+
+When the station finishes sending the data, the station
+→ releases the token
+
+→ passes the token to the successor.
+
+Main functions of token management:
+1) Stations must be limited in the time they can hold the token.
+2) The token must be monitored to ensure it has not been lost or
+destroyed.
+
+
+For ex: if a station that is holding the token fails, the token will
+disappear from the network
+
+3) Assign priorities
+→ to the stations and
+→ to the types of data being transmitted.
+4) Make low-priority stations release the token to high priority stations.
+
+
+
+Logical Ring
+
+
+
+In a token-passing network, stations do not have to be physically
+connected in a ring; the ring can be a logical one.
+
+
+
+Four physical topologies to create a logical ring (Figure 12.20):
+
+1) Physical ring
+2) Dual ring
+3) Bus ring
+4) Star ring
+
+Physical Ring Topology
+
+
+When a station sends token to its successor, token cannot be seen by
+other stations.
+
+
+
+This means that the token does not have the address of the next
+successor.
+
+
+
+Disadvantage: If one of the links fails, the whole system fails.
+
+Dual Ring Topology
+ A second (auxiliary) ring
+→ is used along with the main ring operates in the reverse direction
+compared with the main ring.
+→ is used for emergencies only (such as a spare tire for a car)
+ If the main ring fails, the system automatically combines the 2 rings to form a
+temporary ring.
+ After the failed link is restored, the second ring becomes idle again.
+ Each station needs to have 2 transmitter-ports and 2 receiver-ports.
+ This topology is used in
+ i) FDDI (Fiber Distributed Data Interface) and
+ ii) CDDI (Copper Distributed Data Interface).
+
+Bus Ring Topology
+
+
+The stations are connected to a single cable called a bus.
+
+
+
+This makes a logical ring, because each station knows the address of its
+
+successor and predecessor.
+
+
+When a station has finished sending its data, the station
+→ releases the token and
+→ inserts the address of its successor in the token.
+
+
+
+Only the station gets the token to access the shared media.
+
+
+
+This topology is used in the Token Bus LAN.
+
+Star Ring Topology
+
+
+The physical topology is a star
+
+
+
+There is a hub that acts as the connector.
+
+
+
+The wiring inside the hub makes the ring i.e. the stations are connected to the
+ring through the 2 wire connections.
+
+Disadvantages:
+1)This topology is less prone to failure because If a link goes down, then the link
+
+will be bypassed by the hub and the rest of the stations can operate.
+2) Also adding and removing stations from the ring is easier.
+
+
+This topology is used in the Token Ring LAN.
+
+
+
+Channelization is a multiple-access method.
+
+
+
+The available bandwidth of a link is shared b/w different stations in
+time, frequency, or through code.
+
+• Three channelization protocols:
+1) FDMA (Frequency Division Multiple Access)
+2) TDMA (Time Division Multiple Access) and
+3) CDMA (Code Division Multiple Access
+
+FDMA
+ The available bandwidth is divided into frequency-bands.
+ Each band is reserved for a specific station.
+ Each station can send the data in the allocated band.
+ Each station also uses a band pass95 filter to confine the transmitter
+frequencies.
+ To prevent interferences, small guard bands are used to separate the allocated
+bands from one another.
+
+TDMA
+
+
+
+
+
+The stations share the bandwidth of the channel in time.
+Each time-slot is reserved for a specific station.
+Each station can send the data in the allocated time-slot.
+
+CDMA
+• CDMA simply means communication with different codes.
+• CDMA differs from FDMA because
+→ only one channel occupies the entire bandwidth of the link.
+• CDMA differs from TDMA because
+→ all stations can send data simultaneously; there is no timesharing.
+
+

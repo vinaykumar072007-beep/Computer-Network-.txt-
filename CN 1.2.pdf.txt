@@ -1,0 +1,387 @@
+7Introduction to Physical Layer:
+Data and Signals,
+Digital Signals,
+
+Transmission Impairment,
+Data Rate limits,
+Performance.
+
+1
+
+DATA AND SIGNALS
+Analog & Digital Data
+• To be transmitted, data must be transformed to electromagnetic-signals.
+• Data can be either analog or digital.
+1) Analog Data refers to information that is continuous.
+For example: The sounds made by a human voice.
+2) Digital Data refers to information that has discrete states.
+For example: Data are stored in computer-memory in the form of 0s and 1s.
+
+Analog and Digital Signals
+Signals can be either analog or digital (Figure 3.2).
+1) Analog Signal has infinitely many levels of intensity over a period of
+time.
+2) Digital Signal can have only a limited number of defined values.
+
+3
+
+8periodic and Nonperiodic Signals
+ Both analog and digital signals can take one of two forms: periodic or
+nonperiodic.
+
+1. A periodic signal : Signals which repeat itself after a fixed time period
+are called Periodic Signals.
+The completion of one full pattern is called a cycle.
+2. A nonperiodic signal : Signals which do not repeat itself after a fixed
+time period are called Non-Periodic Signals.
+
+4
+
+DIGITAL SIGNALS
+• Information can be represented by a digital signal.
+81
+
+• For example:
+1) 1 can be encoded as a positive voltage.
+0 can be encoded as a zero voltage (Figure 3.17a).
+2) A digital signal can have more than 2 levels (Figure 3.17b).
+
+5
+
+Bit Rate
+
+82
+
+ The bit rate is the number of bits sent in 1s.
+ Expressed in bits per second (bps).
+
+Example 3
+Assume we need to download text documents at the rate of 100 pages
+per second. What is the required bit rate of the channel?
+
+Solution
+A page is an average of 24 lines with 80 characters in each line. If we
+assume that one character requires 8 bits, the bit rate is
+100 * 24 * 80 * 8 = 1,536,000 bps = 1.536 Mbps
+
+6
+
+Example 4
+A digitized voice channel is made by digitizing a 4-kHz bandwidth analog
+voice signal. We need to sample the signal at twice the highest frequency
+(two samples per hertz). We assume that each sample requires 8 bits.
+What is the required bit rate?
+
+Solution
+The bit rate can be calculated as
+2 * 4000 * 8 = 64,000 bps = 64 kbps
+Bit Length
+The bit length is the distance one bit occupies on the transmission medium.
+Bitlength = propagation speed * bit duration
+
+TRANSMISSION IMPAIRMENT
+Signals travel through transmission media, which are not perfect.
+The imperfection causes signal impairment.
+1.This means that the signal at the beginning of the medium is not the
+same as the signal at the end of the medium.
+2. What is sent is not what is received.
+3.Three causes of impairment are attenuation, distortion, and noise
+(figure 1.23).
+
+8
+
+1. Attenuation
+Attenuation means a loss of energy.
+When a signal, simple or composite, travels
+through a medium, it loses some of its energy in
+overcoming the resistance of the medium.
+That is why a wire carrying electric signals gets
+warm, if not hot, after a while. Some of the
+electrical energy in the signal is converted to
+heat.
+To compensate for this loss, amplifiers are used
+to amplify the signal.
+Figure 1.24 shows the effect of attenuation and
+amplification.
+
+9
+
+• Variables P1 and P2 are the powers of a signal at points 1 and 2,
+respectively.
+• Note that some engineering books define the decibel in terms of voltage
+instead of power.
+• In this case, because power is proportional to the square of the voltage, the
+formula is
+dB = 20 * log10 (V2/V1). In this text, we express dB in terms of power.
+
+10
+
+Example 5
+
+Suppose a signal travels through a transmission medium and its power is reduced to
+one-half. Calculate the attenuation?
+Solution:
+
+A loss of 3 dB (-3 dB) is equivalent to losing
+one-half the power.
+
+11
+
+2. Distortion
+•Distortion means that the signal changes its form or shape.
+•Distortioncan occur in a composite signal made of different frequencies.
+•Each signal component has its own propagation speed through a medium
+and, therefore, its own delay in arriving at the final destination.
+•Differences in delay may create a difference in phase if the delay is not
+exactly the same as the period duration.
+
+12
+
+3. Noise
+Noise is another cause of impairment.
+Several types of noise, such as thermal noise, induced noise, crosstalk, and impulse
+noise, may corrupt the signal.
+• Thermal noise is the random motion of electrons in a wire, which creates an
+extra signal not originally sent by the transmitter.
+• Induced noise comes from sources such as motors and appliances. These
+devices act as a sending antenna, and the transmission medium acts as the
+receiving antenna.
+• Crosstalk is the effect of one wire on the other. One wire acts as a sending
+antenna and the other as the receiving antenna.
+• Impulse noise is a spike (a signal with high energy in a very short time) that
+comes from power lines, lightning, and so on.
+
+13
+
+Signal-to-Noise Ratio (SNR)
+•To find the theoretical bit rate limit, we need to know the
+ratio of the signal power to the noise power.
+•
+The signal-to-noise ratio is defined as
+
+14
+
+Because SNR is the ratio of two powers, it
+is often described in decibel units,
+SNRdB, defined as
+SNRdB = 10 log10 SNR
+
+15
+
+Example 7
+The power of a signal is 10000 mW and the power of the noise is 1 mW;
+what are the values of SNR and SNRdB?
+Solution:The values of SNR and SNRdB can be calculated as follows:
+
+Example 8
+The values of SNR and SNRdB for a noiseless channel are
+SNR = (Avg Signal Power) / 0 = ∞ -> SNRdB = 10 log10 ∞ = ∞
+Example 9
+A signal with 200 milliwatts power passes through 10 devices, each with an average
+noise of 2 microwatts. What is the SNR? What is the SNRdB?
+Solution: Total noise in the channel is 2 mW * 10 = 20 mW
+SNR = (200 * 10-3)/(20 * 10 -6)
+SNR = 10000
+SNRdB = 10 * log1010000 = 10 * 4 = 40 dB
+
+16
+
+Example 10
+If thepeak voltage value of a signal is 20 times the peak voltage value of the
+noise, what is the SNR? What is the SNRdB?
+Solution:
+
+If noise is V voltage then signal voltage is 20*V.
+SNR = (20V)/(V)
+SNR = 20
+SNRdB = 10 * log1020 = 10 * 1.3 = 13 dB
+
+17
+
+3. DATA RATE LIMITS
+
+A very important consideration in data communications is how fast we can send
+again bits per second, over a channel. Data rate depends on three factors:
+• The bandwidth available
+• The level of the signals we use
+• The quality of the channel (the level of noise)
+Two theoretical formulas were developed to calculate the data rate: one by
+Nyquist for a noiseless channel, another by Shannon for a noisy channel.
+• Noiseless Channel: Nyquist Bit Rate
+
+For a noiseless channel, the Nyquist bit rate formula defines the theoretical
+maximum bit
+Bit Rate = 2 * bandwidth * log2L
+Where bandwidth is the bandwidth of the channel, L is the number of
+signal levels used to represent data, and BitRate is the bit rate in bits per
+second.
+
+18
+
+Example 11
+Consider a noiseless channel with a bandwidth of 3000 Hz transmitting a
+signal with two signal levels. What is maximum bit rate?
+Solution:
+Bit Rate = 2 * 3000 * log22 = 6000 bps
+
+Example 12
+Consider the same noiseless channel B=3000 Hz transmitting a signal with
+four signal levels (for each level, we send 2 bits). What is maximum bit rate?
+Solution:
+BitRate = 2 * 3000 * log24 = 12,000 bps
+
+19
+
+2.Noisy Channel: Shannon Capacity
+•We cannot have a noiseless channel; the channel is always noisy. Shannon
+capacity is used, to determine the theoretical highest data rate for a noisy
+channel:
+Capacity = bandwidth * log2(1 + SNR)
+Where bandwidth is the bandwidth of the channel, SNR is the signal-to-noise
+ratio, and capacity is the capacity of the channel in bits per second.
+Example 12
+Consider an extremely noisy channel in which the value of the signal-to-noise ratio is
+almost zero. Calculate Channel Capacity.
+Solution: C = B * log2(1+SNR) = B*log2(1+ 0) = B*log2 (1) = B X 0 = 0
+Example 13
+A telephone line normally has a bandwidth of 3000 Hz (300 to 3300 Hz) assigned for
+data communications. The signal-to-noise ratio is usually 3162. What is the channel
+capacity?
+Solution:
+
+20
+
+Example 14
+Assume that SNRdB is 36 and the channel bandwidth is 2 MHz. What is the
+the9o6retical channel capacity?
+SNRdB/10
+3.6
+= 3981
+Solution: SNRdB = 10log10SNR - > SNR = 10
+-> SNR = 10
+
+C = Blog2(1+SNR) = 2X106 X log2 (1+3981) = 24Mbps
+
+Example 13. Homework
+What is the theoretical capacity of a channel in each of the following
+cases?
+•Bandwidth: 20 KHz
+SNRdB = 40
+•Bandwidth: 200 KHz
+SNRdB = 4
+•Bandwidth: 1 MHz SNRdB = 20
+Solution:
+
+21
+
+4. PERFORMANCE
+One important issue in networking is the performance of the network—how
+go9o7dis it? Following metrics are used to know the performance of the network.
+Bandwidth : One characteristic that measures network performance is bandwidth. However,
+the term can be used in two different contexts with two different measuring values:
+bandwidth in hertz and bandwidth in bits per second. Higher the bandwidth betters the
+performance of the network.
+
+Throughput : The throughput is a measure of how fast we can actually send data through a
+network. A link may have a bandwidth of B bps, but we can only send T bps through this
+link with T always less than B.
+For example, we may have a link with a bandwidth of 1 Mbps, but the devices connected to
+the end of the link may handle only 200 kbps. This means that we cannot send more than 200
+kbps through this link.
+
+22
+
+Example 14
+A network with bandwidth of 10 Mbps can pass only an average of 12,000
+fra9m8es per minute with each frame carrying an average of 10,000 bits. What is
+the throughput of this network?
+Solution: We can calculate the throughput as
+Throughput = (12,000 * 10,000) / 60 = 2000000 = 2 Mbps
+Latency (Delay)
+1. The latency or delay defines how long it takes for an entire message to completely
+arrive at the destination from the time the first bit is sent out from the source.
+2. We can say that latency is made of four components: propagation time, transmission
+time, queuing time and processing delay.
+Latency = propagation time + transmission time + queuing time + processing delay
+
+23
+
+Propagation Time
+919.Propagation time measures the time required for a bit to travel from the
+source to the destination. The propagation time is calculated by dividing the
+distance by the propagation speed.
+Propagation time = Distance / (Propagation Speed)
+
+Example 15
+What is the propagation time if the distance between the two points is 12,000 km?
+Assume the propagation speed to be 2.4 × 108 m/s in cable.
+Solution : We can calculate the propagation time as
+Propagation time = (12,000 * 1,000) / (2.4 * 108) = 50 ms
+
+24
+
+Transmission Time
+•In data communications we don’t send just 1 bit, we send a message.
+•The first bit may take a time equal to the propagation time to reach its destination;
+the last bit also may take the same amount of time.
+However, there is a time between the first bit leaving the sender and the last
+bit arriving at the receiver.
+The first bit leaves earlier and arrives earlier; the last bit leaves later and
+arrives later.
+The transmission time of a message depends on the size of the message and
+the bandwidth of the channel.
+Transmission Time = (Message Size) / Bandwidth
+
+25
+
+Example 16
+What are the propagation time and the transmission time for a 2.5-KB (kilobyte)
+message (an email) if the bandwidth of the network is 1 Gbps? Assume that the
+distance between the sender and the receiver is 12,000 km and that light travels at
+2.4 × 108 m/s.
+Solution : We can calculate the propagation time and transmission time as
+Propagation time = (12,000 * 1000) / (2.4 * 108) = 50 ms
+Transmission time = (2500 * 8) / 109 = 0.020 ms
+
+Queuing Time:
+The third component in latency is the queuing time, the time needed for each
+intermediate or end device to hold the message before it can be processed.
+The queuing time is not a fixed factor; it changes with the load imposed on the
+network
+
+26
+
+Bandwidth-Delay Product
+Bandwidth and delay are two performance metrics of a link.
+
+Figure : Filling the link with bits for case 1
+•Let us assume that we have a link with a bandwidth of 1 bps.
+•We also assume that the delay of the link is 5 s.
+•We want to see what the bandwidth-delay product means in this case.
+•Looking at the figure, we can say that this product 1 × 5 is the maximum number of
+bits that can fill the link.
+•There can be no more than 5 bits at any time on the link.
+
+27
+
+Example 17
+How many bits can fit on a link with a 2 ms delay if the bandwidth of the link is
+a. Mbps? b. 10 Mbps? c. 100 Mbps?
+Solution:
+Number of Bits = delay * bandwidth = 2 * 10-3 * 1 * 106 = 2 * 103 = 2000 bits
+• b and c. (Practice questions)
+
+5. Jitter
+•Jitter is the variation in the packet arrival rate.
+•We can roughly say that jitter s a problem if different packets of data encounter
+
+different delays and the application using the data at the receiver site is timesensitive (audio and video data, for example).
+
+If the delay for the first packet is 20 ms, for the second is 45 ms, and for the third is
+40 ms, then the real-time application that uses the packets endures
+
+28
+
+29
+
+

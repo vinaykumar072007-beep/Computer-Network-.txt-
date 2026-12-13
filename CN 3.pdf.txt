@@ -1,0 +1,203 @@
+ Fairness and efficiency may sound obvious but as it turns out,
+they are often contradictory goals. As a simple example of this
+conflict, look at Fig. 5-5.
+ Suppose that there is enough traffic between A and A′, between B
+and B′, and between C and C′ to saturate the horizontal links. To
+maximize the total flow, the X to X′ traffic should be shut off
+altogether.
+ Unfortunately, X and X′ may not see it that way. Evidently, some
+compromise between global efficiency and fairness to individual
+connections is needed.
+
+• If router J is on the optimal path from router I to
+router K, then the optimal path from J to K also
+falls along the same route.
+• The set of optimal routes from all sources to a
+given destination form a tree rooted at the
+destination. Such a tree is called a sink tree
+
+Flooding
+• Another static algorithm is in which every incoming
+packet is sent out on every outgoing line except the one
+it arrived on.
+• Flooding obviously generates vast numbers of
+duplicate packets, in fact, an infinite number unless
+some measures are taken to damp the process.
+• One such measure is to have a hop counter contained in
+the header of each packet that is decremented at each
+hop, with the packet being discarded when the counter
+reaches zero.
+• Ideally, the hop counter should be initialized to the
+length of the path from source to destination.
+
+• A variation of flooding that is slightly more practical is
+selective flooding . In this algorithm the routers do not
+send every incoming packet out on every line, only on
+those lines that are going approximately in the right
+direction.
+• Flooding is not practical for sending most packets.
+
+• When a router is booted, its first task is to learn who its
+neighbors are.
+• It accomplishes this goal by sending a special HELLO
+packet on each point-to-point line.
+• The router on the other end is expected to send back a
+reply giving its name.
+
+• The most direct way to determine this delay is to
+send over the line a special ECHO packet that the
+other side is required to send back immediately.
+• By measuring the round-trip time and dividing it by
+two, the sending router can get a reasonable
+estimate of the delay.
+
+• Once the information needed for the exchange has been
+collected, the next step is for each router to build a packet
+containing all the data.
+• The packet starts with the identity of the sender, followed by
+a sequence number and age (to be described later) and a
+list of neighbors.
+• The cost to each neighbor is also given.
+
+Hierarchical Routing
+• When hierarchical routing is used, the routers are
+divided into what we will call regions.
+• Each router knows all the details about how to route
+packets to destinations within its own region but knows
+nothing about the internal structure of other regions.
+• For huge networks, a two-level hierarchy may be
+insufficient; it may be necessary to group the regions into
+clusters, the clusters into zones, the zones into groups,
+and so on, until we run out of names for aggregations.
+
+Traffic-Aware Routing
+
+Traffic Throttling
+• Throttling traffic that can be used in both datagram
+networks and virtual-circuit networks.
+• Each approach must solve two problems. First, routers
+must determine when congestion is approaching, ideally
+before it has arrived.
+• Each router can continuously monitor the resources it is
+using.
+• Three possibilities are the utilization of the output links, the
+buffering of queued packets inside the router, and the
+number of packets that are lost due to insufficient buffering.
+• The second one is the most useful. Averages of utilization
+do not directly account for the burstiness of most traffic—a
+utilization of 50% may be low for smooth traffic and too high
+for highly variable traffic.
+
+• The queueing delay inside routers directly captures any
+congestion experienced by packets. It should be low
+most of time, but will jump when there is a burst of traffic
+that generates a backlog.
+• To maintain a good estimate of the queueing delay, d, a
+sample of the instantaneous queue length, s, can be
+made periodically and d updated according to
+
+where the constant α determines how fast the router forgets
+recent history. This is called an EWMA (Exponentially
+Weighted Moving Average).
+Whenever d moves above the threshold, the router notes
+the onset of congestion.
+
+• The second problem is that routers must deliver timely
+feedback to the senders that are causing the congestion.
+• Congestion is experienced in the network, but relieving
+congestion requires action on behalf of the senders that
+are using the network.
+• To deliver feedback, the router must identify the
+appropriate senders.
+• It must then warn them carefully, without sending many
+more packets into the already congested network.
+• Different schemes use different feedback mechanism.
+
+Choke Packets
+• A More direct way to telling the source to slow
+down
+• A chock packet is control packet generated at a
+congested node and transmitted to restrict traffic
+flow.
+• The source receiving the choke packet must reduce
+its transmission rate by a certain percentage.
+• Example of a choke packet is ICMP source packet.
+
+Hop-by-Hop Choke Packets
+• At high speeds or over long distances choke packets are
+not very effective.
+• A more efficient method is to send to choke packets hopby-hop.
+• This requires each hop to reduce its transmission even
+before choke packet arrive at the source
+
+Load Shedding
+• When buffer becomes full, routers simply discard packets.
+• Which packet is chosen to be victim depends on the
+application and on the error strategy used in the data link
+layer.
+• For a file transfer , for eg. Can not discard older packets
+since this will cause a gap in the received data.
+• Foe real time voice or video it is probably better to throw
+old data and keep new packets.
+• Get the application to mark packets with discard priority.
+
+Jitter control
+• CISCO Defines jitter as a “variation” in the delay of received
+packets” meaning that jitter is actually a differentiation within the
+latency(or delay) between each packet data packet.
+• High Jitter for example, having some packets taking 20msec and
+others taking 30msec to arrive will give an even quality to the
+sound or movie.
+• In contrast agreement that 99 percent of the packets be delivered
+with a delay in the range of 24.5msec to 25.5msec might be
+acceptable.
+
+QUALITY OF SERVICE
+• An easy solution to provide good quality of service is to build a
+network with enough capacity for whatever traffic will be
+thrown at it. The name for this solution is overprovisioning.
+• The resulting network will carry application traffic without
+significant loss and, assuming a decent routing scheme, will
+deliver packets with low latency.
+• Eg.The telephone system is overprovisioned because it is rare to
+pick up a telephone and not get a dial tone instantly. There is
+simply so much capacity available that demand can almost
+always be met.
+• The trouble with this solution is that it is expensive. It is
+basically solving a problem by throwing money at it.
+
+• Quality of service mechanisms let a network with less capacity
+meet application requirements just as well at a lower cost.
+• Overprovisioning is based on expected traffic. All bets are off
+if the traffic pattern changes too much.
+• With quality of service mechanisms, the network can honor the
+performance guarantees that it makes even when traffic spikes,
+at the cost of turning down some requests.
+Four issues must be addressed to ensure quality of
+service:
+1. What applications need from the network.
+2. How to regulate the traffic that enters the network.
+3. How to reserve resources at routers to guarantee
+performance.
+4. Whether the network can safely accept more traffic.
+
+Traffic Shaping
+• Another method of congestion control is to shape the traffic
+before it enters the network.
+• Traffic shaping controls the rate at which packets are sent (not
+just how many) . Used in ATM and integrated services
+networks.
+• At connection set up time , the sender and carrier negotiate a
+traffic pattern(shape).
+• Two traffic shaping algorithms are:
+1. Leaky bucket
+2. Token bucket
+
+Leaky Bucket Algorithm
+• The leaky bucket algorithm used to control
+rate in a network. Its is implemented as a
+single server queue with constant service
+time. If the bucket (buffer) over flows then
+packets are discarded.
+
+

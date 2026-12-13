@@ -1,0 +1,1130 @@
+The Internet network layer
+host, router network layer functions:
+transport layer: TCP, UDP
+
+IP protocol
+
+routing protocols
+
+network
+layer
+
+• addressing conventions
+• datagram format
+• packet handling conventions
+
+• path selection
+• RIP, OSPF, BGP
+
+forwarding
+table
+
+ICMP protocol
+• error reporting
+• router
+“signaling”
+
+link layer
+
+physical layer
+
+Network Layer: Data Plane 4-1
+
+IPv4 datagram format
+IP protocol version
+number
+header length
+(bytes)
+“type” of data
+max number
+remaining hops
+(decremented at
+each router)
+
+upper layer protocol
+to deliver payload to
+
+how much overhead?
+ 20 bytes of TCP
+ 20 bytes of IP
+ = 40 bytes + app
+layer overhead
+
+32 bits
+
+total datagram
+length (bytes)
+
+ver head. type of
+len service
+
+length
+
+16-bit identifier
+upper
+time to
+layer
+live
+
+fragment
+flgs
+offset
+header
+checksum
+
+for
+fragmentation/
+reassembly
+
+32 bit source IP address
+32 bit destination IP address
+options (if any)
+
+data
+(variable length,
+typically a TCP
+or UDP segment)
+
+e.g. timestamp,
+record route
+taken, specify
+list of routers
+to visit.
+
+Network Layer: Data Plane 4-2
+
+IP fragmentation, reassembly
+fragmentation:
+in: one large datagram
+out: 3 smaller datagrams
+
+…
+reassembly
+
+…
+
+ network links have MTU
+(max.transfer size) largest possible link-level
+frame
+• different link types,
+different MTUs
+ large IP datagram divided
+(“fragmented”) within net
+• one datagram becomes
+several datagrams
+• “reassembled” only at
+final destination
+• IP header bits used to
+identify, order related
+fragments
+
+Network Layer: Data Plane 4-3
+
+IP fragmentation, reassembly
+example:
+
+
+
+4000 byte datagram
+MTU = 1500 bytes
+
+length ID fragflag
+=4000 =x
+=0
+
+offset
+=0
+
+one large datagram becomes
+several smaller datagrams
+
+1480 bytes in
+data field
+
+length ID fragflag
+=1500 =x
+=1
+
+offset
+=0
+
+offset =
+1480/8
+
+length ID fragflag
+=1500 =x
+=1
+
+offset
+=185
+
+length ID fragflag
+=1040 =x
+=0
+
+offset
+=370
+
+Network Layer: Data Plane 4-4
+
+IP addressing: introduction
+ IP address: 32-bit
+
+223.1.1.1
+
+identifier for host, router
+interface
+223.1.1.2
+ interface: connection
+between host/router and
+223.1.1.3
+physical link
+
+223.1.2.1
+
+223.1.1.4
+
+223.1.3.27
+223.1.2.2
+
+• router’s typically have
+multiple interfaces
+• host typically has one or
+two interfaces (e.g., wired
+Ethernet, wireless 802.11)
+
+ IP addresses associated
+with each interface
+
+223.1.2.9
+
+223.1.3.1
+
+223.1.3.2
+
+223.1.1.1 = 11011111 00000001 00000001 00000001
+223
+
+1
+
+1
+
+1
+
+Network Layer: Data Plane 4-5
+
+IP addressing: introduction
+Q: how are interfaces
+actually connected?
+A: we’ll learn about that 223.1.1.2
+in chapter 5, 6.
+
+223.1.1.1
+223.1.2.1
+
+223.1.1.4
+
+223.1.1.3
+
+223.1.2.9
+
+223.1.3.27
+223.1.2.2
+
+A: wired Ethernet interfaces
+connected by Ethernet switches
+223.1.3.1
+
+For now: don’t need to worry
+about how one interface is
+connected to another (with no
+intervening router)
+
+223.1.3.2
+
+A: wireless WiFi interfaces
+connected by WiFi base station
+Network Layer: Data Plane 4-6
+
+Subnets
+ IP address:
+• subnet part - high order
+bits
+• host part - low order
+bits
+
+ what’s a subnet ?
+• device interfaces with
+same subnet part of IP
+address
+• can physically reach
+each other without
+intervening router
+
+223.1.1.1
+223.1.1.2
+223.1.1.4
+
+223.1.2.1
+
+223.1.2.9
+223.1.2.2
+
+223.1.1.3
+
+223.1.3.27
+
+subnet
+223.1.3.1
+
+223.1.3.2
+
+network consisting of 3 subnets
+
+Network Layer: Data Plane 4-7
+
+Subnets
+223.1.1.0/24
+
+223.1.2.0/24
+
+recipe
+ to determine the
+subnets, detach each
+interface from its host
+or router, creating
+islands of isolated
+networks
+ each isolated network
+is called a subnet
+
+223.1.1.1
+223.1.1.2
+223.1.1.4
+
+223.1.2.1
+
+223.1.2.9
+223.1.2.2
+
+223.1.1.3
+
+223.1.3.27
+
+subnet
+223.1.3.1
+
+223.1.3.2
+
+223.1.3.0/24
+
+subnet mask: /24
+Network Layer: Data Plane 4-8
+
+Subnets
+
+223.1.1.2
+
+how many?
+
+223.1.1.1
+
+223.1.1.4
+223.1.1.3
+
+223.1.9.2
+
+223.1.7.0
+
+223.1.9.1
+
+223.1.7.1
+223.1.8.1
+
+223.1.8.0
+
+223.1.2.6
+223.1.2.1
+
+223.1.3.27
+223.1.2.2
+
+223.1.3.1
+
+223.1.3.2
+
+Network Layer: Data Plane 4-9
+
+IP addressing: CIDR
+CIDR: Classless InterDomain Routing
+• subnet portion of address of arbitrary length
+• address format: a.b.c.d/x, where x is # bits in
+subnet portion of address
+subnet
+part
+
+host
+part
+
+11001000 00010111 00010000 00000000
+200.23.16.0/23
+
+Network Layer: Data Plane 4-10
+
+IP addresses: how to get one?
+Q: How does a host get IP address?
+
+ hard-coded by system admin in a file
+• Windows: control-panel->network->configuration>tcp/ip->properties
+• UNIX: /etc/rc.config
+
+ DHCP: Dynamic Host Configuration Protocol:
+dynamically get address from as server
+• “plug-and-play”
+
+Network Layer: Data Plane 4-11
+
+DHCP: Dynamic Host Configuration Protocol
+goal: allow host to dynamically obtain its IP address from network
+server when it joins network
+• can renew its lease on address in use
+• allows reuse of addresses (only hold address while
+connected/“on”)
+• support for mobile users who want to join network (more
+shortly)
+
+DHCP overview:
+• host broadcasts “DHCP discover” msg [optional]
+• DHCP server responds with “DHCP offer” msg [optional]
+• host requests IP address: “DHCP request” msg
+• DHCP server sends address: “DHCP ack” msg
+Network Layer: Data Plane 4-12
+
+DHCP client-server scenario
+DHCP
+server
+
+223.1.1.0/24
+
+223.1.2.1
+
+223.1.1.1
+
+223.1.1.2
+223.1.1.4
+
+223.1.1.3
+
+223.1.2.9
+
+223.1.3.27
+
+223.1.2.2
+
+arriving DHCP
+client needs
+address in this
+network
+
+223.1.2.0/24
+223.1.3.2
+
+223.1.3.1
+
+223.1.3.0/24
+Network Layer: Data Plane 4-13
+
+DHCP client-server scenario
+DHCP server: 223.1.2.5
+
+DHCP discover
+src : 0.0.0.0, 68
+
+Broadcast:
+is there a
+dest.: 255.255.255.255,67
+0.0.0.0there?
+DHCPyiaddr:
+server out
+
+arriving
+client
+
+transaction ID: 654
+DHCP offer
+
+src: 223.1.2.5, 67
+
+Broadcast:
+I’m a DHCP
+dest: 255.255.255.255,
+68
+yiaddrr:
+223.1.2.4
+server! Here’s an IP
+transaction
+654 use
+address
+youID:can
+lifetime: 3600 secs
+
+DHCP request
+src: 0.0.0.0, 68
+dest:: 255.255.255.255, 67
+Broadcast:
+OK. I’ll take
+yiaddrr: 223.1.2.4
+that
+IP ID:
+address!
+transaction
+655
+lifetime: 3600 secs
+
+DHCP ACK
+src: 223.1.2.5, 67
+dest: 255.255.255.255,
+68
+Broadcast:
+OK. You’ve
+yiaddrr: 223.1.2.4
+got
+that IPID:
+address!
+transaction
+655
+lifetime: 3600 secs
+Network Layer: Data Plane 4-14
+
+DHCP: more than IP addresses
+DHCP can return more than just allocated IP
+address on subnet:
+• address of first-hop router for client
+• name and IP address of DNS sever
+• network mask (indicating network versus host portion
+of address)
+
+Network Layer: Data Plane 4-15
+
+DHCP: example
+ connecting laptop needs
+its IP address, addr of
+first-hop router, addr of
+DNS server: use DHCP
+
+DHCP
+UDP
+IP
+Eth
+Phy
+
+DHCP
+DHCP
+DHCP
+DHCP
+
+DHCP
+
+DHCP
+DHCP
+DHCP
+DHCP
+
+DHCP
+UDP
+IP
+Eth
+Phy
+
+168.1.1.1
+
+router with DHCP
+server built into
+router
+
+ DHCP request encapsulated
+in UDP, encapsulated in IP,
+encapsulated in 802.1
+Ethernet
+ Ethernet frame broadcast
+(dest: FFFFFFFFFFFF) on LAN,
+received at router running
+DHCP server
+ Ethernet demuxed to IP
+demuxed, UDP demuxed to
+DHCP
+Network Layer: Data Plane 4-16
+
+DHCP: example
+DHCP
+UDP
+IP
+Eth
+Phy
+
+DHCP
+DHCP
+DHCP
+DHCP
+
+DHCP
+DHCP
+DHCP
+DHCP
+DHCP
+
+DHCP
+UDP
+IP
+Eth
+Phy
+
+router with DHCP
+server built into
+router
+
+ DCP server formulates
+DHCP ACK containing
+client’s IP address, IP
+address of first-hop
+router for client, name &
+IP address of DNS server
+ encapsulation of DHCP
+server, frame forwarded
+to client, demuxing up to
+DHCP at client
+ client now knows its IP
+address, name and IP
+address of DSN server, IP
+address of its first-hop
+router
+
+Network Layer: Data Plane 4-17
+
+DHCP: Wireshark
+output (home LAN)
+Message type: Boot Request (1)
+Hardware type: Ethernet
+Hardware address length: 6
+Hops: 0
+Transaction ID: 0x6b3a11b7
+Seconds elapsed: 0
+Bootp flags: 0x0000 (Unicast)
+Client IP address: 0.0.0.0 (0.0.0.0)
+Your (client) IP address: 0.0.0.0 (0.0.0.0)
+Next server IP address: 0.0.0.0 (0.0.0.0)
+Relay agent IP address: 0.0.0.0 (0.0.0.0)
+Client MAC address: Wistron_23:68:8a (00:16:d3:23:68:8a)
+Server host name not given
+Boot file name not given
+Magic cookie: (OK)
+Option: (t=53,l=1) DHCP Message Type = DHCP Request
+Option: (61) Client identifier
+Length: 7; Value: 010016D323688A;
+Hardware type: Ethernet
+Client MAC address: Wistron_23:68:8a (00:16:d3:23:68:8a)
+Option: (t=50,l=4) Requested IP Address = 192.168.1.101
+Option: (t=12,l=5) Host Name = "nomad"
+Option: (55) Parameter Request List
+Length: 11; Value: 010F03062C2E2F1F21F92B
+1 = Subnet Mask; 15 = Domain Name
+3 = Router; 6 = Domain Name Server
+44 = NetBIOS over TCP/IP Name Server
+……
+
+request
+
+Message type: Boot Reply (2)
+Hardware type: Ethernet
+Hardware address length: 6
+Hops: 0
+Transaction ID: 0x6b3a11b7
+Seconds elapsed: 0
+Bootp flags: 0x0000 (Unicast)
+Client IP address: 192.168.1.101 (192.168.1.101)
+Your (client) IP address: 0.0.0.0 (0.0.0.0)
+Next server IP address: 192.168.1.1 (192.168.1.1)
+Relay agent IP address: 0.0.0.0 (0.0.0.0)
+Client MAC address: Wistron_23:68:8a (00:16:d3:23:68:8a)
+Server host name not given
+Boot file name not given
+Magic cookie: (OK)
+Option: (t=53,l=1) DHCP Message Type = DHCP ACK
+Option: (t=54,l=4) Server Identifier = 192.168.1.1
+Option: (t=1,l=4) Subnet Mask = 255.255.255.0
+Option: (t=3,l=4) Router = 192.168.1.1
+Option: (6) Domain Name Server
+Length: 12; Value: 445747E2445749F244574092;
+IP Address: 68.87.71.226;
+IP Address: 68.87.73.242;
+IP Address: 68.87.64.146
+Option: (t=15,l=20) Domain Name = "hsd1.ma.comcast.net."
+
+reply
+
+Network Layer: Data Plane 4-18
+
+IP addresses: how to get one?
+Q: how does network get subnet part of IP addr?
+A: gets allocated portion of its provider ISP’s address
+space
+
+ISP's block
+
+11001000 00010111 00010000 00000000
+
+200.23.16.0/20
+
+Organization 0
+Organization 1
+Organization 2
+...
+
+11001000 00010111 00010000 00000000
+11001000 00010111 00010010 00000000
+11001000 00010111 00010100 00000000
+…..
+….
+
+200.23.16.0/23
+200.23.18.0/23
+200.23.20.0/23
+….
+
+Organization 7
+
+11001000 00010111 00011110 00000000
+
+200.23.30.0/23
+
+Network Layer: Data Plane 4-19
+
+IP addressing: the last word...
+Q: how does an ISP get block of addresses?
+A: ICANN: Internet Corporation for Assigned
+Names and Numbers http://www.icann.org/
+• allocates addresses
+• manages DNS
+• assigns domain names, resolves disputes
+
+Network Layer: Data Plane 4-20
+
+NAT: network address translation
+rest of
+Internet
+
+local network
+(e.g., home network)
+10.0.0/24
+
+10.0.0.1
+
+10.0.0.4
+10.0.0.2
+138.76.29.7
+
+10.0.0.3
+
+all datagrams leaving local
+network have same single
+source NAT IP address:
+138.76.29.7,different source
+port numbers
+
+datagrams with source or
+destination in this network
+have 10.0.0/24 address for
+source, destination (as usual)
+Network Layer: Data Plane 4-21
+
+NAT: network address translation
+motivation: local network uses just one IP address as far
+as outside world is concerned:
+ range of addresses not needed from ISP: just one
+IP address for all devices
+ can change addresses of devices in local network
+without notifying outside world
+ can change ISP without changing addresses of
+devices in local network
+ devices inside local net not explicitly addressable,
+visible by outside world (a security plus)
+
+Network Layer: Data Plane 4-22
+
+NAT: network address translation
+implementation: NAT router must:
+ outgoing datagrams: replace (source IP address, port #) of
+every outgoing datagram to (NAT IP address, new port #)
+. . . remote clients/servers will respond using (NAT IP
+address, new port #) as destination addr
+ remember (in NAT translation table) every (source IP address,
+port #) to (NAT IP address, new port #) translation pair
+
+ incoming datagrams: replace (NAT IP address, new port #) in
+dest fields of every incoming datagram with corresponding
+(source IP address, port #) stored in NAT table
+
+Network Layer: Data Plane 4-23
+
+NAT: network address translation
+2: NAT router
+changes datagram
+source addr from
+10.0.0.1, 3345 to
+138.76.29.7, 5001,
+updates table
+
+NAT translation table
+WAN side addr
+LAN side addr
+
+1: host 10.0.0.1
+sends datagram to
+128.119.40.186, 80
+
+138.76.29.7, 5001 10.0.0.1, 3345
+……
+……
+
+S: 10.0.0.1, 3345
+D: 128.119.40.186, 80
+
+10.0.0.1
+
+1
+2
+
+S: 138.76.29.7, 5001
+D: 128.119.40.186, 80
+
+138.76.29.7
+S: 128.119.40.186, 80
+D: 138.76.29.7, 5001
+
+3
+
+3: reply arrives
+dest. address:
+138.76.29.7, 5001
+* Check out the online interactive exercises for more
+examples: http://gaia.cs.umass.edu/kurose_ross/interactive/
+
+10.0.0.4
+S: 128.119.40.186, 80
+D: 10.0.0.1, 3345
+
+10.0.0.2
+
+4
+
+10.0.0.3
+4: NAT router
+changes datagram
+dest addr from
+138.76.29.7, 5001 to 10.0.0.1, 3345
+
+Network Layer: Data Plane 4-24
+
+NAT: network address translation
+ 16-bit port-number field:
+• 60,000 simultaneous connections with a single
+LAN-side address!
+ NAT is controversial:
+• routers should only process up to layer 3
+• address shortage should be solved by IPv6
+• violates end-to-end argument
+• NAT possibility must be taken into account by app
+designers, e.g., P2P applications
+
+• NAT traversal: what if client wants to connect
+to server behind NAT?
+Network Layer: Data Plane 4-25
+
+IPv6: motivation
+ initial motivation: 32-bit address space soon to be
+completely allocated.
+ additional motivation:
+• header format helps speed processing/forwarding
+• header changes to facilitate QoS
+
+IPv6 datagram format:
+• fixed-length 40 byte header
+• no fragmentation allowed
+
+Network Layer: Data Plane 4-26
+
+IPv6 datagram format
+priority: identify priority among datagrams in flow
+flow Label: identify datagrams in same “flow.”
+(concept of“flow” not well defined).
+next header: identify upper layer protocol for data
+ver
+
+pri
+flow label
+hop limit
+payload len
+next hdr
+source address
+(128 bits)
+destination address
+(128 bits)
+data
+32 bits
+
+Network Layer: Data Plane 4-27
+
+Other changes from IPv4
+ checksum: removed entirely to reduce processing
+time at each hop
+ options: allowed, but outside of header, indicated
+by “Next Header” field
+ ICMPv6: new version of ICMP
+• additional message types, e.g. “Packet Too Big”
+• multicast group management functions
+
+Network Layer: Data Plane 4-28
+
+Transition from IPv4 to IPv6
+ not all routers can be upgraded simultaneously
+• no “flag days”
+• how will network operate with mixed IPv4 and
+IPv6 routers?
+ tunneling: IPv6 datagram carried as payload in IPv4
+datagram among IPv4 routers
+IPv4 header fields
+IPv4 source, dest addr
+
+IPv6 header fields
+IPv6 source dest addr
+
+IPv4 payload
+
+UDP/TCP payload
+
+IPv6 datagram
+
+IPv4 datagram
+Network Layer: Data Plane 4-29
+
+Tunneling
+IPv4 tunnel
+connecting IPv6 routers
+
+A
+
+B
+
+IPv6
+
+IPv6
+
+A
+
+B
+
+C
+
+IPv6
+
+IPv6
+
+IPv4
+
+logical view:
+
+E
+
+F
+
+IPv6
+
+IPv6
+
+D
+
+E
+
+F
+
+IPv4
+
+IPv6
+
+IPv6
+
+physical view:
+
+Network Layer: Data Plane 4-30
+
+Tunneling
+IPv4 tunnel
+connecting IPv6 routers
+
+A
+
+B
+
+IPv6
+
+IPv6
+
+A
+
+B
+
+C
+
+IPv6
+
+IPv6
+
+IPv4
+
+logical view:
+
+E
+
+F
+
+IPv6
+
+IPv6
+
+D
+
+E
+
+F
+
+IPv4
+
+IPv6
+
+IPv6
+
+physical view:
+
+flow: X
+src: A
+dest: F
+
+data
+
+A-to-B:
+IPv6
+
+src:B
+dest: E
+
+src:B
+dest: E
+
+Flow: X
+Src: A
+Dest: F
+
+Flow: X
+Src: A
+Dest: F
+
+data
+
+data
+
+B-to-C:
+IPv6 inside
+IPv4
+
+E-to-F:
+B-to-C:
+IPv6
+IPv6 inside
+IPv4 Network Layer: Data Plane 4-31
+
+flow: X
+src: A
+dest: F
+
+data
+
+IPv6: adoption
+ Google: 8% of clients access services via IPv6
+ NIST: 1/3 of all US government domains are IPv6
+capable
+
+ Long (long!) time for deployment, use
+•20 years and counting!
+•think of application-level changes in last 20 years: WWW,
+Facebook, streaming media, Skype, …
+•Why?
+
+Network Layer: Data Plane 4-32
+
+Difference between IPv4 & IPv6
+
+Network Layer
+
+4-33
+
+Network Layer
+
+4-34
+
+Network Layer
+
+4-35
+
+Network Layer
+
+4-36
+
+Network Layer
+
+4-37
+
+Network Layer
+
+4-38
+
+Network Layer
+
+4-39
+
+Network Layer
+
+4-40
+
+Network Layer
+
+4-41
+
+Network Layer
+
+4-42
+
+Network Layer
+
+4-43
+
+Network Layer
+
+4-44
+
+Network Layer
+
+4-45
+
+Network Layer
+
+4-46
+
+Network Layer
+
+4-47
+
+Network Layer
+
+4-48
+
+

@@ -1,0 +1,37 @@
+﻿25CY2304-COMPUTER NETWORKS 
+QUESTION BANK
+
+Q. NoQuestionsLevelUNIT-III1.With a diagram, explain virtual circuit network. L22.With a diagram, explain datagram network. L23.Compare datagram & virtual-circuit networks. L24.Apply Dijkstra's Algorithm to compute the shortest path from node A to node D. 
+
+L35.Construct the distance vector tables for node A and compute the shortest paths from A to all other nodes using the Distance Vector Algorithm.
+
+L36.Apply Link state routing algorithm to the given graph and find the shortest path from the source node to all other nodes.
+
+L37.Apply Bellman Ford algorithm to the given graph and find the single source shortest path from the source node to all other nodes using Dynamic programming.
+
+8.Demonstrate how a mobile host maintains connectivity while moving across different network regions using a specific routing protocol.L29.Illustrate the path of the virtual circuit from A to B and highlight the congested and non-congested portions.L210.Explain how a choke packet helps in reducing congestion when it affects only the source versus when it affects each hop.L211.Construct the Leaky Bucket Algorithm to prevent network congestion when dealing with irregular traffic bursts?L312.Construct the Token Bucket Algorithm to prevent network congestion when dealing with irregular traffic bursts?L313.Design and explain RSVP-The Resource reSerVation ProtocolL214.Build a network diagram illustrating how tunneling is used to send a packet from Paris to London, showing the intermediate steps involved.L315.Explain the concept of transparent fragmentation and how it differs from nontransparent fragmentation in network protocols.L216.With general format, explain various field of IPv4. L217.Briefly explain IPv4 addressing.L218.With a diagram, explain subnet addressing. L219. With a diagram, explain the working of DHCP L220.  With a diagram, explain the working of NAT L221.With general format, explain various field of IPv6. L222.Compare IPv4 & IPv6. L223.With a diagram, explain the working of OSPF. L2
+UNIT-IV1.Illustrate the (logical) relationship of the network, transport, and application layers with a neat diagram.L22.How can a state diagram be used to illustrate a simple connection management scheme, showing the client and server state transitions with labeled packet arrivals?L33.Using TCP/IP sockets, write a client-server program.L24.Illustrates the relationship between the NSAPs, the TSAPs, and a
+transport connection with a neat diagram.L25.Explain the three protocol scenarios for establishing a connection using a three-way handshake:
+1. Normal operation,
+2. Old duplicate CONNECTION REQUEST (CR) appearing unexpectedly,
+3. Duplicate CONNECTION REQUEST and duplicate ACK.
+L26.Explain the scenario of two-army problemL27.Explain the four protocol scenarios for releasing a connection:
+1. Normal case of three-way handshake,
+2. Final ACK lost,
+3. Response lost,
+4. Response lost and subsequent Disconnection Requests (DRs) lost.
+L28.Briefly explain about Error Control and Flow ControlL29.How can the throughput and delay curves be used to analyze the performance of a network as a function of the offered load using Efficiency and Power.L210.How does a max-min fair allocation work in a network with multiple flows, such as A, B, C, and D? Provide an example to illustrate the concept.L211.How do different network and receiver capacity combinations affect data transfer performance in the following scenarios:
+(a) A fast network feeding a low-capacity receiver.
+(b) A slow network feeding a high-capacity receiver?L212.Briefly explain UDP & its services.L213.With general format, explain various field of UDP segment. Explain how checksum is calculated.L214.What are the steps involved in making a remote procedure call (RPC), and how do stubs facilitate this process? Explain with neat diagram.L215.Briefly explain about Real-Time Transport Protocols (RTP) with neat diagramL216.With general format, explain various field of RTP.L217.Briefly explain TCP & its services. L218.With general format, explain various field of TCP segment. L219.Explain the TCP connection establishment process in the following scenarios:
+(a) Normal case.
+(b) Simultaneous connection establishment on both sides.L220.Illustrate the TCP connection management process using a finite state machine, showing how each state transition is triggered by specific events and actions, highlighting the differences between normal and unusual paths.L221. Briefly explain TCP Sliding Window with neat diagram.L222.
+23. With a diagram, explain the congestion with few scenarios. 
+ List and describe the six primary aspects of network performance that are   important for assessing network quality.L2
+L224.What are some common pitfalls to avoid when systematically measuring network performance and its parameters?L2UNIT-V1.Explain client-server architecture. L22.With block diagram, explain the working of Web & HTTPL23.Explain HTTP non-persistent & persistent connections.L24.With general format, explain HTTP request- & response-messages. L25.With a diagram, explain how cookies are used in user-server interaction. L26.With a diagram, explain the working of FTP. L27.With a diagram, explain the working of e-mail system. L28.Briefly explain 3 mail access protocols. L29.Briefly explain the working of DNS. L210.With general format, explain DNS messages. L211.With a neat diagram explain Local versus remote logging in TELNET.L212.With a neat diagram explain Web-based e-mail, cases I and II.L2
+
+    DAYANANDA SAGAR UNIVERSITY
+     Devarakaggalahalli, Harohalli Kanakapura Road, Dt, South Bengaluru, Karnataka 562112
+                       SCHOOL OF ENGINEERING
+Department of Computer Science and Engineering (Cyber Security)             
+
+
